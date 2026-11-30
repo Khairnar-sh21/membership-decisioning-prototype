@@ -1,0 +1,262 @@
+[
+  {
+    "id": "M001",
+    "memberId": "M001",
+    "displayName": "Maria Lopez (fictional)",
+    "dateOfBirth": "1984-03-14",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2019-06-01",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [],
+    "proxyGrants": [],
+    "scenario": "Patient only",
+    "admissions": []
+  },
+  {
+    "id": "M002",
+    "memberId": "M002",
+    "displayName": "James Carter (fictional)",
+    "dateOfBirth": "1991-08-02",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2021-02-10",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "bswh-employees",
+        "role": "subscriber",
+        "effectiveFrom": "2022-01-03",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [],
+    "proxyGrants": [],
+    "scenario": "BSW employee who is also a patient",
+    "admissions": []
+  },
+  {
+    "id": "M003",
+    "memberId": "M003",
+    "displayName": "Priya Nair (fictional)",
+    "dateOfBirth": "1997-01-22",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2023-04-18",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "emp-lone-star-freight",
+        "role": "subscriber",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [
+      {
+        "programId": "muscle_joint_care",
+        "startedOn": "2026-05-04"
+      }
+    ],
+    "proxyGrants": [],
+    "scenario": "Employee of an employer client",
+    "admissions": []
+  },
+  {
+    "id": "M004",
+    "memberId": "M004",
+    "displayName": "Ethan Nair (fictional)",
+    "dateOfBirth": "2011-05-10",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2011-05-10",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "emp-lone-star-freight",
+        "role": "dependent",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [],
+    "proxyGrants": [
+      {
+        "viewerId": "M003",
+        "type": "PARENT_OF_MINOR",
+        "grantedOn": "2011-05-10",
+        "expiresOn": null
+      }
+    ],
+    "scenario": "Minor (15) whose parent has proxy access",
+    "admissions": []
+  },
+  {
+    "id": "M005",
+    "memberId": "M005",
+    "displayName": "Daniel Kim (fictional)",
+    "dateOfBirth": "1975-11-30",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2018-09-12",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "emp-pecan-grove-cu",
+        "role": "subscriber",
+        "effectiveFrom": "2025-07-01",
+        "effectiveTo": "2026-10-31"
+      }
+    ],
+    "enrollments": [
+      {
+        "programId": "headache_care",
+        "startedOn": "2026-09-01"
+      }
+    ],
+    "proxyGrants": [],
+    "scenario": "Employer contract ended Oct 31, mid-program",
+    "admissions": []
+  },
+  {
+    "id": "M006",
+    "memberId": "M006",
+    "displayName": "Aisha Roberts (fictional)",
+    "dateOfBirth": "1988-02-17",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2016-07-01",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "bswh-employees",
+        "role": "subscriber",
+        "effectiveFrom": "2020-10-05",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "emp-lone-star-freight",
+        "role": "dependent",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "qa-northstar",
+        "role": "subscriber",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [],
+    "proxyGrants": [],
+    "scenario": "In four populations at once; programs overlap",
+    "admissions": []
+  },
+  {
+    "id": "M007",
+    "memberId": "M007",
+    "displayName": "Tom Becker (fictional)",
+    "dateOfBirth": "1959-06-08",
+    "state": "OK",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2010-01-15",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "qa-northstar",
+        "role": "subscriber",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [],
+    "proxyGrants": [
+      {
+        "viewerId": "M001",
+        "type": "AUTHORIZED_ADULT",
+        "grantedOn": "2025-02-01",
+        "expiresOn": "2027-02-01"
+      }
+    ],
+    "scenario": "Quality Alliance member currently outside Texas",
+    "admissions": []
+  },
+  {
+    "id": "M008",
+    "memberId": "M008",
+    "displayName": "Sofia Alvarez (fictional)",
+    "dateOfBirth": "1993-10-03",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2024-01-09",
+        "effectiveTo": null
+      },
+      {
+        "clientId": "emp-hill-country-builders",
+        "role": "dependent",
+        "effectiveFrom": "2026-03-01",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [],
+    "proxyGrants": [],
+    "scenario": "Dependent of an employer that doesn't cover dependents",
+    "admissions": []
+  },
+  {
+    "id": "M009",
+    "memberId": "M009",
+    "displayName": "Grace Thompson (fictional)",
+    "dateOfBirth": "1968-04-19",
+    "state": "TX",
+    "memberships": [
+      {
+        "clientId": "bsw-patients",
+        "role": "self",
+        "effectiveFrom": "2015-03-02",
+        "effectiveTo": null
+      }
+    ],
+    "enrollments": [],
+    "proxyGrants": [],
+    "admissions": [
+      {
+        "facility": "Fictional Medical Center",
+        "admittedOn": "2026-10-02",
+        "dischargedOn": "2026-10-06"
+      },
+      {
+        "facility": "Fictional Medical Center",
+        "admittedOn": "2026-11-24",
+        "dischargedOn": null
+      }
+    ],
+    "scenario": "Currently admitted to hospital"
+  }
+]

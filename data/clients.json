@@ -1,0 +1,143 @@
+[
+  {
+    "id": "bsw-patients",
+    "clientId": "bsw-patients",
+    "displayName": "MyBSWHealth patients",
+    "populationType": "PATIENT",
+    "contract": {
+      "start": "2000-01-01",
+      "end": null
+    },
+    "dependentsEligible": true,
+    "gracePeriodDays": 0,
+    "entitlements": {
+      "features": [
+        "hospital_stay",
+        "appointments",
+        "lab_results",
+        "messaging",
+        "prescriptions",
+        "billing",
+        "evisit",
+        "video_visit",
+        "family_access"
+      ],
+      "programs": []
+    },
+    "branding": null
+  },
+  {
+    "id": "bswh-employees",
+    "clientId": "bswh-employees",
+    "displayName": "BSWH employees",
+    "populationType": "BSWH_EMPLOYEE",
+    "contract": {
+      "start": "2000-01-01",
+      "end": null
+    },
+    "dependentsEligible": false,
+    "gracePeriodDays": 0,
+    "entitlements": {
+      "features": [
+        "employee_benefits_hub"
+      ],
+      "programs": [
+        "employee_wellness",
+        "help_me_decide"
+      ]
+    },
+    "branding": {
+      "homeBannerKey": "banner.bswh_employee"
+    }
+  },
+  {
+    "id": "qa-northstar",
+    "clientId": "qa-northstar",
+    "displayName": "Northstar Health Plan (fictional)",
+    "populationType": "QUALITY_ALLIANCE",
+    "contract": {
+      "start": "2026-01-01",
+      "end": "2026-12-31"
+    },
+    "dependentsEligible": true,
+    "gracePeriodDays": 0,
+    "entitlements": {
+      "features": [
+        "care_manager_messaging"
+      ],
+      "programs": [
+        "help_me_decide"
+      ]
+    },
+    "branding": {
+      "homeBannerKey": "banner.quality_alliance"
+    }
+  },
+  {
+    "id": "emp-lone-star-freight",
+    "clientId": "emp-lone-star-freight",
+    "displayName": "Lone Star Freight Co. (fictional)",
+    "populationType": "EMPLOYER_CLIENT",
+    "contract": {
+      "start": "2026-01-01",
+      "end": "2027-12-31"
+    },
+    "dependentsEligible": true,
+    "gracePeriodDays": 30,
+    "entitlements": {
+      "features": [],
+      "programs": [
+        "muscle_joint_care",
+        "help_me_decide"
+      ]
+    },
+    "branding": {
+      "homeBannerKey": "banner.employer.lone_star_freight"
+    }
+  },
+  {
+    "id": "emp-pecan-grove-cu",
+    "clientId": "emp-pecan-grove-cu",
+    "displayName": "Pecan Grove Credit Union (fictional)",
+    "populationType": "EMPLOYER_CLIENT",
+    "contract": {
+      "start": "2025-07-01",
+      "end": "2026-10-31"
+    },
+    "dependentsEligible": false,
+    "gracePeriodDays": 60,
+    "entitlements": {
+      "features": [],
+      "programs": [
+        "headache_care",
+        "healthy_weight",
+        "help_me_decide"
+      ]
+    },
+    "branding": {
+      "homeBannerKey": "banner.employer.pecan_grove_cu"
+    }
+  },
+  {
+    "id": "emp-hill-country-builders",
+    "clientId": "emp-hill-country-builders",
+    "displayName": "Hill Country Builders (fictional)",
+    "populationType": "EMPLOYER_CLIENT",
+    "contract": {
+      "start": "2026-03-01",
+      "end": "2027-02-28"
+    },
+    "dependentsEligible": false,
+    "gracePeriodDays": 0,
+    "entitlements": {
+      "features": [],
+      "programs": [
+        "healthy_weight",
+        "help_me_decide"
+      ]
+    },
+    "branding": {
+      "homeBannerKey": "banner.employer.hill_country_builders"
+    }
+  }
+]

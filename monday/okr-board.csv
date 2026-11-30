@@ -1,0 +1,9 @@
+Key result,Objective,Owner,Baseline,Target,Current,Status,Due date
+Consuming teams using the v1 experience API,O1: Every MyBSWHealth team gets membership decisions from one trusted source,Membership PM,0,3,,Not started,2027-03-31
+Decisions that return a ruleset version and support trace,O1: Every MyBSWHealth team gets membership decisions from one trusted source,Membership PM,TBD,100%,,Not started,2027-03-31
+Severity-1 incidents caused by eligibility errors,O1: Every MyBSWHealth team gets membership decisions from one trusted source,Membership PM,TBD,0,,Not started,2027-03-31
+Business days to set up a new client configuration,O2: Launching a new employer client is fast and safe,Membership PM,TBD,2,,Not started,2027-03-31
+Client configurations validated by automated acceptance tests before go-live,O2: Launching a new employer client is fast and safe,Membership PM,TBD,100%,,Not started,2027-03-31
+p95 decision latency (ms),"O3: The platform is fast, reliable and affordable",Membership PM,TBD,< 150,,Not started,2027-03-31
+Experience API availability,"O3: The platform is fast, reliable and affordable",Membership PM,TBD,99.9%,,Not started,2027-03-31
+"Cosmos DB RU per 1,000 decisions","O3: The platform is fast, reliable and affordable",Membership PM,TBD,-30% via caching,,Not started,2027-03-31

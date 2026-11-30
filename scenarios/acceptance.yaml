@@ -1,0 +1,211 @@
+# Acceptance criteria for the member experience decisioning capability.
+# Each scenario is written as Given / When / Then for humans and has an
+# `expect` block that pytest and the demo app both check automatically.
+
+- id: AC01
+  title: A patient gets core features only
+  given: Maria is a BSW patient with no other memberships
+  when: {memberId: M001, asOf: "2026-11-26"}
+  then: She sees core features, no programs, and the default home banner
+  expect:
+    access: GRANTED
+    populations: [PATIENT]
+    features_include: [appointments, lab_results, messaging, evisit, video_visit, family_access]
+    features_exclude: [hospital_stay]
+    programs_exact: []
+    banner_key: banner.default
+
+- id: AC02
+  title: A BSW employee gets employee benefits on top of patient features
+  given: James is a BSW employee and a patient
+  when: {memberId: M002, asOf: "2026-11-26"}
+  then: He also sees Employee Benefits, Employee Wellness and the employee home banner
+  expect:
+    features_include: [appointments, employee_benefits_hub]
+    programs_exact: [employee_wellness, help_me_decide]
+    sponsors: {employee_wellness: bswh-employees}
+    banner_key: banner.bswh_employee
+
+- id: AC03
+  title: An employer client's employee gets the programs their employer bought
+  given: Priya works for Lone Star Freight, whose contract includes Muscle and Joint Care and Help Me Decide
+  when: {memberId: M003, asOf: "2026-11-26"}
+  then: Both programs appear, attributed to Lone Star Freight, available until the contract ends on 2027-12-31
+  expect:
+    programs_exact: [help_me_decide, muscle_joint_care]
+    sponsors: {muscle_joint_care: emp-lone-star-freight}
+    available_until: {muscle_joint_care: "2027-12-31"}
+    banner_key: banner.employer.lone_star_freight
+
+- id: AC04
+  title: A minor viewing their own record doesn't get adult-only items
+  given: Ethan is 15 and covered as a dependent under Lone Star Freight
+  when: {memberId: M004, asOf: "2026-11-26"}
+  then: Adult-only Muscle and Joint Care and Family Access are withheld; Help Me Decide remains
+  expect:
+    programs_exact: [help_me_decide]
+    features_exclude: [family_access]
+    features_include: [messaging, lab_results]
+
+- id: AC05
+  title: A parent viewing a 15-year-old doesn't see confidential features
+  given: Priya has parent-of-minor proxy access to Ethan, who is 15
+  when: {memberId: M004, viewerId: M003, asOf: "2026-11-26"}
+  then: Messages and test results are withheld and an ADOLESCENT_PROXY restriction explains why
+  expect:
+    access: GRANTED
+    relationship: PROXY
+    features_exclude: [messaging, lab_results]
+    features_include: [appointments, billing]
+    restriction_codes: [ADOLESCENT_PROXY]
+
+- id: AC06
+  title: A viewer without proxy access is denied
+  given: Maria has no proxy grant for Ethan
+  when: {memberId: M004, viewerId: M001, asOf: "2026-11-26"}
+  then: Access is denied and nothing about Ethan is returned
+  expect:
+    access: DENIED
+    features_exact: []
+    programs_exact: []
+    restriction_codes: [PROXY_NOT_AUTHORIZED]
+
+- id: AC07
+  title: A program in progress continues after the employer contract ends
+  given: Daniel's employer contract ended 2026-10-31 with a 60-day grace period; he started Headache Care on 2026-09-01
+  when: {memberId: M005, asOf: "2026-11-26"}
+  then: Headache Care stays until 2026-12-30 as continuity of care; programs he hadn't started are removed; no employer banner
+  expect:
+    programs_exact: [headache_care]
+    basis: {headache_care: CONTINUITY_OF_CARE}
+    available_until: {headache_care: "2026-12-30"}
+    populations: [PATIENT]
+    banner_key: banner.default
+
+- id: AC08
+  title: Continuity of care ends with the grace period
+  given: Daniel's grace period ended on 2026-12-30
+  when: {memberId: M005, asOf: "2027-01-05"}
+  then: Headache Care is no longer returned
+  expect:
+    programs_exact: []
+
+- id: AC09
+  title: Overlapping memberships stack, and precedence picks the sponsor
+  given: Aisha is a BSW employee, a dependent under Lone Star Freight, a Northstar Quality Alliance member and a patient
+  when: {memberId: M006, asOf: "2026-11-26"}
+  then: She gets every program across memberships; Help Me Decide is attributed to the BSW employee benefit; the banner is the employee banner
+  expect:
+    populations: [BSWH_EMPLOYEE, EMPLOYER_CLIENT, PATIENT, QUALITY_ALLIANCE]
+    programs_exact: [employee_wellness, help_me_decide, muscle_joint_care]
+    sponsors: {help_me_decide: bswh-employees, muscle_joint_care: emp-lone-star-freight}
+    features_include: [care_manager_messaging, employee_benefits_hub]
+    banner_key: banner.bswh_employee
+
+- id: AC10
+  title: Virtual care is withheld when the member is outside Texas
+  given: Tom is a Northstar Quality Alliance member whose state on file is Oklahoma
+  when: {memberId: M007, asOf: "2026-11-26"}
+  then: eVisit and video visit are withheld; care manager messaging and Help Me Decide remain
+  expect:
+    features_exclude: [evisit, video_visit]
+    features_include: [care_manager_messaging]
+    programs_exact: [help_me_decide]
+
+- id: AC11
+  title: Dependents aren't covered when the employer doesn't cover them
+  given: Sofia is listed as a dependent under Hill Country Builders, which covers employees only
+  when: {memberId: M008, asOf: "2026-11-26"}
+  then: She gets patient features only
+  expect:
+    populations: [PATIENT]
+    programs_exact: []
+
+- id: AC12
+  title: An authorized adult proxy works within its dates
+  given: Maria holds an authorized-adult proxy grant for Tom, valid until 2027-02-01
+  when: {memberId: M007, viewerId: M001, asOf: "2026-11-26"}
+  then: Access is granted as a proxy
+  expect:
+    access: GRANTED
+    relationship: PROXY
+
+- id: AC13
+  title: An expired proxy grant is denied
+  given: Maria's proxy grant for Tom expired on 2027-02-01
+  when: {memberId: M007, viewerId: M001, asOf: "2027-03-01"}
+  then: Access is denied
+  expect:
+    access: DENIED
+    restriction_codes: [PROXY_NOT_AUTHORIZED]
+
+- id: AC14
+  title: A Quality Alliance contract with no grace period ends cleanly
+  given: Northstar's contract ends 2026-12-31 with no grace period
+  when: {memberId: M007, asOf: "2027-01-02"}
+  then: Care manager messaging and Help Me Decide are removed
+  expect:
+    features_exclude: [care_manager_messaging]
+    programs_exact: []
+    populations: [PATIENT]
+
+- id: AC15
+  title: Nothing is granted before a contract starts
+  given: Lone Star Freight's contract starts 2026-01-01
+  when: {memberId: M003, asOf: "2025-12-15"}
+  then: Priya gets patient features only
+  expect:
+    programs_exact: []
+    banner_key: banner.default
+
+# --- Added in ruleset 2026.11.2 from member review evidence -------------------
+
+- id: AC16
+  title: A member who is admitted sees the hospital stay section
+  given: Grace was admitted to a hospital on 2026-11-24 and hasn't been discharged
+  when: {memberId: M009, asOf: "2026-11-26"}
+  then: The "My hospital stay" section appears, decided by her admission status, not by the network she's on
+  expect:
+    features_include: [hospital_stay]
+
+- id: AC17
+  title: The hospital stay section goes away after discharge
+  given: Grace's earlier stay ended on 2026-10-06 and her next one began on 2026-11-24
+  when: {memberId: M009, asOf: "2026-10-15"}
+  then: The "My hospital stay" section is not shown between admissions
+  expect:
+    features_exclude: [hospital_stay]
+
+- id: AC18
+  title: A parent can switch to their teenager's profile, with limited access
+  given: Priya has parent-of-minor proxy access to Ethan, who is 15
+  when: {memberId: M003, asOf: "2026-11-26"}
+  then: Her profile list shows herself and Ethan, marked LIMITED, available until the day before he turns 18
+  expect:
+    profiles: {M003: FULL, M004: LIMITED}
+    profile_valid_until: {M004: "2029-05-09"}
+
+- id: AC19
+  title: An authorized adult can switch to the person they care for
+  given: Maria holds an authorized-adult grant for Tom, valid until 2027-02-01
+  when: {memberId: M001, asOf: "2026-11-26"}
+  then: Her profile list shows herself and Tom with full access until 2027-02-01
+  expect:
+    profiles: {M001: FULL, M007: FULL}
+    profile_valid_until: {M007: "2027-02-01"}
+
+- id: AC20
+  title: An expired grant drops out of the profile list
+  given: Maria's grant for Tom expired on 2027-02-01
+  when: {memberId: M001, asOf: "2027-03-01"}
+  then: Only her own profile is listed
+  expect:
+    profiles: {M001: FULL}
+
+- id: AC21
+  title: Parent access ends when the child turns 18
+  given: Ethan turns 18 on 2029-05-10
+  when: {memberId: M003, asOf: "2029-06-01"}
+  then: Ethan no longer appears in Priya's profile list
+  expect:
+    profiles: {M003: FULL}

@@ -1,0 +1,697 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Membership Decisioning API (concept prototype)",
+    "description": "Returns what a member is eligible for and should see in a MyBSWHealth-style app. Concept prototype with fictional data; not affiliated with Baylor Scott & White Health.",
+    "version": "1.1"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/members/{memberId}/experience": {
+      "get": {
+        "tags": [
+          "decisioning"
+        ],
+        "summary": "Decide what a member is eligible for and should see",
+        "operationId": "get_experience_v1_members__memberId__experience_get",
+        "parameters": [
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Memberid"
+            }
+          },
+          {
+            "name": "asOf",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Decision date; defaults to today. Use future dates to preview contract changes.",
+              "title": "Asof"
+            },
+            "description": "Decision date; defaults to today. Use future dates to preview contract changes."
+          },
+          {
+            "name": "viewerId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Signed-in user; defaults to the member. A different ID is treated as a proxy.",
+              "title": "Viewerid"
+            },
+            "description": "Signed-in user; defaults to the member. A different ID is treated as a proxy."
+          },
+          {
+            "name": "includeTrace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return the rule-by-rule trace. Internal callers only.",
+              "default": false,
+              "title": "Includetrace"
+            },
+            "description": "Return the rule-by-rule trace. Internal callers only."
+          },
+          {
+            "name": "X-Caller-Scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "'internal' for support and debugging tools",
+              "title": "X-Caller-Scope"
+            },
+            "description": "'internal' for support and debugging tools"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Experience"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Viewer is not authorized, or trace requested by a non-internal caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Experience"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Member not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/clients/{clientId}/configuration": {
+      "get": {
+        "tags": [
+          "configuration"
+        ],
+        "summary": "Read a client's membership configuration (internal)",
+        "operationId": "get_client_configuration_v1_clients__clientId__configuration_get",
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Clientid"
+            }
+          },
+          {
+            "name": "X-Caller-Scope",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Caller-Scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Content": {
+        "properties": {
+          "homeBanner": {
+            "$ref": "#/components/schemas/HomeBanner"
+          }
+        },
+        "type": "object",
+        "required": [
+          "homeBanner"
+        ],
+        "title": "Content"
+      },
+      "Experience": {
+        "properties": {
+          "contractVersion": {
+            "type": "string",
+            "title": "Contractversion"
+          },
+          "rulesetVersion": {
+            "type": "string",
+            "title": "Rulesetversion"
+          },
+          "memberId": {
+            "type": "string",
+            "title": "Memberid"
+          },
+          "viewer": {
+            "$ref": "#/components/schemas/Viewer"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date",
+            "title": "Asof"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "GRANTED",
+              "DENIED"
+            ],
+            "title": "Access"
+          },
+          "populations": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "PATIENT",
+                "BSWH_EMPLOYEE",
+                "QUALITY_ALLIANCE",
+                "EMPLOYER_CLIENT"
+              ]
+            },
+            "type": "array",
+            "title": "Populations"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "programs": {
+            "items": {
+              "$ref": "#/components/schemas/Program"
+            },
+            "type": "array",
+            "title": "Programs"
+          },
+          "navigation": {
+            "items": {
+              "$ref": "#/components/schemas/NavItem"
+            },
+            "type": "array",
+            "title": "Navigation"
+          },
+          "content": {
+            "$ref": "#/components/schemas/Content"
+          },
+          "restrictions": {
+            "items": {
+              "$ref": "#/components/schemas/Restriction"
+            },
+            "type": "array",
+            "title": "Restrictions"
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/components/schemas/Profile"
+            },
+            "type": "array",
+            "title": "Profiles",
+            "description": "Profiles the signed-in member can switch to (self first). Empty for proxy views. Added in 1.1"
+          },
+          "trace": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TraceLine"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trace",
+            "description": "Internal callers only"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contractVersion",
+          "rulesetVersion",
+          "memberId",
+          "viewer",
+          "asOf",
+          "access",
+          "populations",
+          "features",
+          "programs",
+          "navigation",
+          "content",
+          "restrictions"
+        ],
+        "title": "Experience"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HomeBanner": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key",
+            "description": "Content key the app resolves to copy and imagery"
+          },
+          "sponsorDisplayName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sponsordisplayname"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "title": "HomeBanner"
+      },
+      "NavChild": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "route": {
+            "type": "string",
+            "title": "Route"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "route"
+        ],
+        "title": "NavChild"
+      },
+      "NavItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "route": {
+            "type": "string",
+            "title": "Route"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order"
+          },
+          "children": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/NavChild"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Children"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "route",
+          "order"
+        ],
+        "title": "NavItem"
+      },
+      "Problem": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "Problem"
+      },
+      "Profile": {
+        "properties": {
+          "memberId": {
+            "type": "string",
+            "title": "Memberid"
+          },
+          "firstName": {
+            "type": "string",
+            "title": "Firstname"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "SELF",
+              "PARENT_OF_MINOR",
+              "AUTHORIZED_ADULT"
+            ],
+            "title": "Relationship"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "FULL",
+              "LIMITED"
+            ],
+            "title": "Access",
+            "description": "LIMITED when the person is 13-17 (adolescent confidentiality)"
+          },
+          "validUntil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validuntil"
+          }
+        },
+        "type": "object",
+        "required": [
+          "memberId",
+          "firstName",
+          "relationship",
+          "access"
+        ],
+        "title": "Profile"
+      },
+      "Program": {
+        "properties": {
+          "programId": {
+            "type": "string",
+            "title": "Programid"
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname"
+          },
+          "sponsorClientId": {
+            "type": "string",
+            "title": "Sponsorclientid",
+            "description": "Client the program is attributed to, chosen by precedence"
+          },
+          "availableUntil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availableuntil",
+            "description": "Last day the program is available; null if open-ended"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "ENTITLED",
+              "CONTINUITY_OF_CARE"
+            ],
+            "title": "Basis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "programId",
+          "displayName",
+          "sponsorClientId",
+          "basis"
+        ],
+        "title": "Program"
+      },
+      "Restriction": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "ADOLESCENT_PROXY",
+              "PROXY_NOT_AUTHORIZED"
+            ],
+            "title": "Code"
+          },
+          "affects": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Affects"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "detail"
+        ],
+        "title": "Restriction"
+      },
+      "TraceLine": {
+        "properties": {
+          "rule": {
+            "type": "string",
+            "title": "Rule"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "info"
+            ],
+            "title": "Outcome"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rule",
+          "outcome",
+          "detail"
+        ],
+        "title": "TraceLine"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Viewer": {
+        "properties": {
+          "viewerId": {
+            "type": "string",
+            "title": "Viewerid"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "SELF",
+              "PROXY"
+            ],
+            "title": "Relationship"
+          }
+        },
+        "type": "object",
+        "required": [
+          "viewerId",
+          "relationship"
+        ],
+        "title": "Viewer"
+      }
+    }
+  }
+}

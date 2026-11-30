@@ -1,0 +1,117 @@
+{
+  "rulesetVersion": "2026.11.2",
+  "sourcePrecedence": [
+    "BSWH_EMPLOYEE:subscriber",
+    "EMPLOYER_CLIENT:subscriber",
+    "EMPLOYER_CLIENT:dependent",
+    "QUALITY_ALLIANCE:subscriber",
+    "QUALITY_ALLIANCE:dependent",
+    "PATIENT:self"
+  ],
+  "adolescentProxyAge": {
+    "min": 13,
+    "max": 17
+  },
+  "features": {
+    "hospital_stay": {
+      "label": "My hospital stay",
+      "route": "/hospital-stay",
+      "navOrder": 5,
+      "requiresActiveAdmission": true
+    },
+    "appointments": {
+      "label": "Appointments",
+      "route": "/appointments",
+      "navOrder": 10
+    },
+    "lab_results": {
+      "label": "Test results",
+      "route": "/results",
+      "navOrder": 20,
+      "adolescentConfidential": true
+    },
+    "messaging": {
+      "label": "Messages",
+      "route": "/messages",
+      "navOrder": 30,
+      "adolescentConfidential": true
+    },
+    "prescriptions": {
+      "label": "Prescriptions",
+      "route": "/prescriptions",
+      "navOrder": 40
+    },
+    "billing": {
+      "label": "Billing",
+      "route": "/billing",
+      "navOrder": 50
+    },
+    "evisit": {
+      "label": "eVisit",
+      "route": "/evisit",
+      "navOrder": 60,
+      "requiresStates": [
+        "TX"
+      ]
+    },
+    "video_visit": {
+      "label": "Video visit",
+      "route": "/video-visit",
+      "navOrder": 70,
+      "requiresStates": [
+        "TX"
+      ]
+    },
+    "family_access": {
+      "label": "Family access",
+      "route": "/family",
+      "navOrder": 80,
+      "minAge": 18
+    },
+    "care_manager_messaging": {
+      "label": "Message my care manager",
+      "route": "/care-manager",
+      "navOrder": 35
+    },
+    "employee_benefits_hub": {
+      "label": "Employee benefits",
+      "route": "/employee-benefits",
+      "navOrder": 90,
+      "minAge": 18
+    }
+  },
+  "programs": {
+    "muscle_joint_care": {
+      "displayName": "Muscle and Joint Care",
+      "minAge": 18,
+      "requiresStates": [
+        "TX"
+      ]
+    },
+    "headache_care": {
+      "displayName": "Headache Care",
+      "minAge": 18,
+      "requiresStates": [
+        "TX"
+      ]
+    },
+    "healthy_weight": {
+      "displayName": "Healthy Weight",
+      "minAge": 18,
+      "requiresStates": [
+        "TX"
+      ]
+    },
+    "help_me_decide": {
+      "displayName": "Help Me Decide (care navigation)",
+      "minAge": 0
+    },
+    "employee_wellness": {
+      "displayName": "Employee Wellness",
+      "minAge": 18,
+      "requiresStates": [
+        "TX"
+      ]
+    }
+  }
+}
