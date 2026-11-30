@@ -207,10 +207,9 @@ with tab_how:
             st.markdown("\n".join(f"- **{rid}** {text} *Based on: {basis}.*" for rid, text, basis in rules))
 
     st.subheader("How it's tested")
-    t1, t2, t3 = st.columns(3)
+    t1, t2 = st.columns(2)
     t1.metric("Acceptance criteria", "21", help="Written as Given / When / Then; each runs automatically")
-    t2.metric("Synthetic members checked", "1,000", help="Generated with Synthea; every rule is checked for every member")
-    t3.metric("Automated tests passing", "57")
+    t2.metric("Automated tests passing", "57")
 
     st.subheader("Go deeper")
     docs = [
@@ -218,7 +217,6 @@ with tab_how:
         ("Acceptance criteria", "docs/acceptance-criteria.md", "All 21 Given / When / Then scenarios"),
         ("API contract", "docs/api-contract.md", "What app teams receive, and how versions change"),
         ("Data model", "docs/data-model.md", "Azure Cosmos DB design and its cost tradeoffs"),
-        ("Synthetic population", "docs/synthea-population.md", "How the 1,000 Synthea members were built"),
     ]
     st.markdown(f"**[Full project on GitHub]({REPO_URL})**: code, tests, Azure DevOps backlog and Monday.com OKRs.")
     st.markdown("\n".join(f"- [{title}]({REPO_URL}/blob/main/{path}): {desc}" for title, path, desc in docs))
