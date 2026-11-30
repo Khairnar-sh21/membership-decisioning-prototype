@@ -2,6 +2,8 @@
 
 **A working model of a membership and decisioning layer for a MyBSWHealth-style app.** Pick a member, and the engine decides which features, programs, navigation and home banner they should get, and explains every rule it applied.
 
+**Live demo:** [membership-decisioning-prototype.streamlit.app](https://membership-decisioning-prototype.streamlit.app/)
+
 > Concept prototype built by Shubham Khairnar from the public job description for *Technical Product Manager, MyBSWHealth Membership Experience*. All clients, members and data are fictional. Not affiliated with Baylor Scott & White Health, and it makes no claims about BSW's internal systems.
 
 ## The problem it models
@@ -20,7 +22,7 @@ One app serves four populations: **patients, BSWH employees, Quality Alliance me
 | Azure DevOps | [`devops/azure-boards-backlog.csv`](devops/azure-boards-backlog.csv), [`azure-pipelines.yml`](azure-pipelines.yml) | Epic → features → user stories for Azure Boards; a pipeline that runs every test |
 | Monday.com | [`monday/okr-board.csv`](monday/okr-board.csv) | Illustrative quarterly OKRs and platform value measures |
 | Synthea population | [`docs/synthea-population.md`](docs/synthea-population.md), [`scripts/import_synthea.py`](scripts/import_synthea.py), [`tests/test_population.py`](tests/test_population.py) | 1,000 synthetic Texans; every rule checked for every member |
-| Demo | [`app/streamlit_app.py`](app/streamlit_app.py), [`app/member_view.py`](app/member_view.py) | **Member view**: the app screen a member or caregiver sees, with plain-English reasons. **Team view**: inputs, decision, rule trace and API response |
+| Demo ([live](https://membership-decisioning-prototype.streamlit.app/)) | [`app/streamlit_app.py`](app/streamlit_app.py), [`app/member_view.py`](app/member_view.py) | **Member view**: the app screen a member or caregiver sees, with plain-English reasons. **Team view**: inputs, decision, rule trace and API response |
 
 ## The nine fictional members
 
